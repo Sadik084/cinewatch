@@ -1,0 +1,19 @@
+# Local state and secrets (created on first run)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Logs and local archives
+*.log
+cinewatch.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

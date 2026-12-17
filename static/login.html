@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sign in — CineWatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1019'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f43f5e' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: rgba(15, 22, 38, 0.78);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-strong: rgba(148, 163, 184, 0.3);
+      --text: #e8eefc;
+      --muted: #8b9ab5;
+      --dim: #64748b;
+      --rose: #fb5a78;
+      --rose-2: #e11d48;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(900px 520px at 8% -10%, rgba(225, 29, 72, 0.22), transparent 60%),
+        radial-gradient(820px 520px at 100% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(700px 500px at 50% 115%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; opacity: 0.5; pointer-events: none; }
+    .orb-a { width: 420px; height: 420px; left: -170px; top: 18%; background: rgba(225, 29, 72, 0.3); animation: drift 26s ease-in-out infinite alternate; }
+    .orb-b { width: 520px; height: 520px; right: -220px; bottom: -150px; background: rgba(79, 70, 229, 0.28); animation: drift 32s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(60px, -50px, 0) scale(1.12); } }
+
+    .wrap { width: 100%; max-width: 410px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; flex: none;
+      color: #fff; background: linear-gradient(140deg, #fb7185, #e11d48 55%, #9f1239);
+      box-shadow: 0 12px 28px -8px rgba(225, 29, 72, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-name span { color: var(--rose); }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+
+    .card {
+      width: 100%;
+      padding: 28px 26px 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 34px 80px -34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .card.shake { animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(3px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
+    }
+
+    .head { display: flex; flex-direction: column; gap: 4px; }
+    .head h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
+    .head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; }
+    .pw-wrap { position: relative; }
+    .input {
+      width: 100%; padding: 12px 46px 12px 14px; border-radius: 13px;
+      border: 1px solid var(--line-strong); background: rgba(5, 9, 18, 0.78); color: var(--text);
+      font: inherit; font-size: 15px; outline: none; letter-spacing: 0.02em;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input::placeholder { color: #475569; letter-spacing: 0; }
+    .input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(251, 90, 120, 0.18); }
+    .eye {
+      position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 10px; border: 0; background: transparent;
+      color: var(--dim); cursor: pointer; display: grid; place-items: center;
+      transition: background 0.15s, color 0.15s;
+    }
+    .eye:hover { background: rgba(148, 163, 184, 0.12); color: var(--text); }
+    .eye:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+
+    .remember {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line);
+      background: rgba(8, 13, 25, 0.55); cursor: pointer; user-select: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .remember:hover { border-color: var(--line-strong); }
+    .remember input {
+      appearance: none; -webkit-appearance: none; flex: none;
+      width: 18px; height: 18px; margin: 1px 0 0; border-radius: 6px;
+      border: 1.5px solid var(--line-strong); background: rgba(5, 9, 18, 0.8);
+      cursor: pointer; position: relative; transition: background 0.15s, border-color 0.15s;
+    }
+    .remember input:checked {
+      border-color: transparent;
+      background: linear-gradient(135deg, #fb7185, #e11d48 70%);
+    }
+    .remember input:checked::after {
+      content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px;
+      border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .remember input:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .remember-text { display: flex; flex-direction: column; gap: 1px; }
+    .remember-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .remember-hint { font-size: 11.5px; color: var(--dim); line-height: 1.4; }
+    .remember:has(input:checked) { border-color: rgba(251, 90, 120, 0.42); background: rgba(251, 90, 120, 0.08); }
+
+    .error {
+      display: none; align-items: flex-start; gap: 9px;
+      padding: 10px 13px; border-radius: 12px;
+      border: 1px solid rgba(239, 68, 68, 0.42); background: rgba(239, 68, 68, 0.12);
+      color: #fecaca; font-size: 13px; line-height: 1.45;
+    }
+    .error.show { display: flex; }
+
+    .submit {
+      width: 100%; padding: 12px 16px; border-radius: 13px; border: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font: inherit; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #fb7185, #e11d48 60%, #be123c);
+      box-shadow: 0 16px 30px -14px rgba(225, 29, 72, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: filter 0.15s, transform 0.08s, opacity 0.15s;
+    }
+    .submit:hover { filter: brightness(1.08); }
+    .submit:active { transform: translateY(1px); }
+    .submit:disabled { opacity: 0.65; cursor: progress; }
+    .submit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    .spinner {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff;
+      animation: spin 0.7s linear infinite; display: none;
+    }
+    .submit.busy .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .foot { display: flex; align-items: center; gap: 7px; color: var(--dim); font-size: 11.5px; text-align: center; line-height: 1.5; }
+    .foot svg { flex: none; opacity: 0.8; }
+
+    @media (max-width: 420px) {
+      .card { padding: 22px 18px 20px; border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-a, .orb-b { animation: none; }
+      .card.shake { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"></circle>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Cine<span>Watch</span></span>
+        <span class="brand-sub">ticket radar</span>
+      </div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="head">
+        <h1>Welcome back</h1>
+        <p>Enter your dashboard password to keep watching for seats.</p>
+      </div>
+
+      <form id="loginForm" novalidate autocomplete="on">
+        <div class="field">
+          <label class="field-label" for="password">Password</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="password" name="password" placeholder="Your dashboard password"
+                   autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus required>
+            <button type="button" class="eye" id="togglePw" aria-label="Show password" title="Show password">
+              <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <label class="remember" for="remember">
+          <input type="checkbox" id="remember" name="remember" checked>
+          <span class="remember-text">
+            <span class="remember-title">Remember me on this device</span>
+            <span class="remember-hint" id="rememberHint">Keeps this device signed in for 30 days — you won’t have to log in every time.</span>
+          </span>
+        </label>
+
+        <div class="error" id="error" role="alert" aria-live="assertive" style="margin-top:12px">
+          <span aria-hidden="true">⚠️</span><span id="errorText"></span>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <button class="submit" type="submit" id="submitBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="submitLabel">Unlock dashboard</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="foot">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span>Protected dashboard · read-only kichole.com seat watcher</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const form = $('loginForm'), pw = $('password'), remember = $('remember'), err = $('error'), errText = $('errorText');
+      const btn = $('submitBtn'), label = $('submitLabel'), card = $('card'), toggle = $('togglePw'), hint = $('rememberHint');
+
+      let next = new URLSearchParams(location.search).get('next') || '/';
+      if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/login') || next.startsWith('/api/') || next.includes('\\')) next = '/';
+
+      let busy = false;
+      function setBusy(on) {
+        busy = on;
+        btn.disabled = on;
+        btn.classList.toggle('busy', on);
+        label.textContent = on ? 'Checking…' : 'Unlock dashboard';
+      }
+      function showError(msg) {
+        errText.textContent = msg;
+        err.classList.add('show');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+      function hideError() { err.classList.remove('show'); errText.textContent = ''; }
+
+      // Already signed in on this device? Skip the form.
+      fetch('/api/auth/session', { cache: 'no-store' }).then((r) => r.json()).then((s) => {
+        if (s && s.authenticated) { location.replace(next); return; }
+        if (s && s.remember_days) {
+          hint.textContent = `Keeps this device signed in for ${s.remember_days} days — you won’t have to log in every time.`;
+        }
+      }).catch(() => {});
+
+      toggle.addEventListener('click', () => {
+        const show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        toggle.title = show ? 'Hide password' : 'Show password';
+        pw.focus();
+      });
+
+      pw.addEventListener('input', hideError);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        hideError();
+        const password = pw.value;
+        if (!password) {
+          showError('Enter your password to continue.');
+          pw.focus();
+          return;
+        }
+        setBusy(true);
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password, remember: remember.checked }),
+          });
+          const body = await res.json().catch(() => null);
+          if (res.ok && body && body.ok) {
+            label.textContent = 'Unlocked — loading…';
+            location.replace(next);
+            return;   // keep the button in its busy state while the dashboard loads
+          }
+          setBusy(false);
+          const detail = body && typeof body.detail === 'string' ? body.detail : `Sign-in failed (HTTP ${res.status}).`;
+          showError(detail);
+          pw.select();
+          pw.focus();
+        } catch (ex) {
+          setBusy(false);
+          showError('Could not reach the CineWatch server. Make sure it is running and try again.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
